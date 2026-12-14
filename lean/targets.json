@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "88956153fa96c8daaadb75f06442d325ef3858b4f3c61543d35bdaaaa39a65a1",
-      "source": {
-        "revision": "a263bd8be2471187f2c87747c0f0ee08b1f15200",
-        "path": "README.md",
-        "sha256": "dae6db73c9f64080d743c96398b1c46e57fdbd5cb91642479f4b98cdc32a65f0",
-        "authors": [
-          "H. N. Shapiro"
-        ],
-        "locator": "Erdős (1980), printed p. 103, equation (13), the pointwise inequality. See Erdős (1977), printed p. 68, equation (1) and the preceding exponent condition.",
-        "prior_credit": "Paul Erdős reported the Queens College question in 1977, attributed it to H. N. Shapiro in the 1980 survey, and noted his own related finite extremal question from 1969 in footnote 1."
-      },
       "reading": {
         "en": {
           "statement": "Let $A(x)$ be the number of terms $a_i\\le x$ in the sequence and let $\\pi(x)$ count the ordinary primes at most $x$. Does the unit separation of the power products imply\n$$A(x)\\le \\pi(x)$$\nfor every real cutoff $x$?",
@@ -35,7 +23,43 @@
           "title": "沙皮罗的贝林素数逐点计数上界",
           "value": "逐点计数命题明确了每个截点都要满足的上界，以及间距条件所比较的两组不同指数列。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "允许空支撑和恰好一的间距，两个计数都纳入等于截点的项。空积同首项的一次幂比较推出首项至少为二，小于二的截点两侧计数均为零。",
+        "correspondence": {
+          "conclusion": "任一满足全部假设的无限序列，在每个实数截点的生成元项数应至多为通常素数个数。正向证明需给出这一上界，否证可给出一个序列及违反上界的截点。",
+          "correspondence": "Lean 的自然数到实数函数、StrictMono 和 Finsupp.prod 逐项实现序列和幂积。左侧数有限下标集，右侧数不超过实数截点的自然数素数。",
+          "definitions": "取自然数编号的无限实数列。以有限支撑自然数指数列定义幂积，空积取一。分别数不超过同一实数截点的生成元项与通常素数。",
+          "hypotheses": "首项严格大于一，序列严格递增。对每一对不同的指数列，要求相应实数幂积的差的绝对值至少为一。",
+          "reviewer": "site-review-yTQbBbOUupN4OL0BzvOyv2-Nj-_iTHzVxtUOAL1ZTpQ",
+          "scope": "采用式（1）及式（13）的逐点读法。原印本对截点量词没有明文。后续等号问句、最终截点读法及 Beurling 式（12）的渐近猜想各有独立范围。",
+          "source_statement": "Erdős 1977 年印刷第 68 页式（1）单独询问生成元计数上界。1980 年印刷第 103 页式（13）复述该不等式并给出 H. N. Shapiro 的明确署名。"
+        },
+        "dependencies": "冻结声明仅导入 Mathlib。幂积用 Finsupp.prod，生成元计数用 Set.ncard，普通素数计数用 Nat.floor 与 Nat.primeCounting。左侧集合有限来自单位间距。",
+        "domains": "序列、指数列支撑和集合下标都用自然数索引。生成元、幂积及截点取实数，两侧计数值取自然数。",
+        "evidence": {
+          "audit_sha256": "8d11ffc37201acefeb3311bae121b6add5f268a2d4c8371e7ebe152756febfbc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "311e286498e85a804d86ae7e405830ac961114b1696e9b23a06b94b5465003c3"
+        },
+        "nonvacuity": "按递增顺序取通常素数，唯一分解保证不同指数列得到不同正整数，故满足间距条件，且两个计数在每个截点相等。",
+        "preparer": "site-publication-a263bd8be2471187f2c87747c0f0ee08b1f15200",
+        "reviewer": "site-review-yTQbBbOUupN4OL0BzvOyv2-Nj-_iTHzVxtUOAL1ZTpQ",
+        "source_sha256": "dae6db73c9f64080d743c96398b1c46e57fdbd5cb91642479f4b98cdc32a65f0",
+        "target_digest": "88956153fa96c8daaadb75f06442d325ef3858b4f3c61543d35bdaaaa39a65a1"
+      },
+      "source": {
+        "authors": [
+          "H. N. Shapiro"
+        ],
+        "locator": "Erdős (1980), printed p. 103, equation (13), the pointwise inequality. See Erdős (1977), printed p. 68, equation (1) and the preceding exponent condition.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős reported the Queens College question in 1977, attributed it to H. N. Shapiro in the 1980 survey, and noted his own related finite extremal question from 1969 in footnote 1.",
+        "revision": "a263bd8be2471187f2c87747c0f0ee08b1f15200",
+        "sha256": "dae6db73c9f64080d743c96398b1c46e57fdbd5cb91642479f4b98cdc32a65f0"
+      },
+      "state": "ready",
+      "target_digest": "88956153fa96c8daaadb75f06442d325ef3858b4f3c61543d35bdaaaa39a65a1"
     }
   }
 }
