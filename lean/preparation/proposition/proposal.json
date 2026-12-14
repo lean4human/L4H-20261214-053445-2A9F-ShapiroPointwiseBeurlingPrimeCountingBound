@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $1<a_0<a_1<\\cdots$ be a sequence of real numbers.",
+      "id": "generator-sequence",
+      "lean_fragment": "∀ a : ℕ → ℝ, 1 < a 0 → StrictMono a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a sequence $k=(k_i)_{i\\ge 0}$ of nonnegative integer exponents with only finitely many nonzero entries, write $P(k)=\\prod_i a_i^{k_i}$, taking the empty product to be $1$.",
+      "id": "finite-power-products",
+      "lean_fragment": "(∀ k l : Finsupp ℕ ℕ, k ≠ l →\n    1 ≤ |(k.prod fun i e => a i ^ e) - (l.prod fun i e => a i ^ e)|)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "假设任意两组不同的这类指数列 $k$ 和 $\\ell$ 都满足\n$$\\lvert P(k)-P(\\ell)\\rvert\\ge 1.$$",
+      "id": "separation-by-exponent",
+      "lean_fragment": "k ≠ l →\n    1 ≤ |(k.prod fun i e => a i ^ e) - (l.prod fun i e => a i ^ e)|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)$ be the number of terms $a_i\\le x$ in the sequence",
+      "id": "generator-count",
+      "lean_fragment": "({i : ℕ | a i ≤ x} : Set ℕ).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\pi(x)$ 为不超过 $x$ 的通常素数个数。",
+      "id": "ordinary-prime-count",
+      "lean_fragment": "Nat.primeCounting (Nat.floor x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the unit separation of the power products imply\n$$A(x)\\le \\pi(x)$$\nfor every real cutoff $x$?",
+      "id": "all-real-cutoffs",
+      "lean_fragment": "∀ x : ℝ, ({i : ℕ | a i ≤ x} : Set ℕ).ncard ≤ Nat.primeCounting (Nat.floor x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a263bd8be2471187f2c87747c0f0ee08b1f15200",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes the pointwise reading of the counting question for every real cutoff, with separation tested on every pair of distinct finitely supported exponent sequences.",
+      "credit": "Paul Erdős recorded the Queens College question in 1977 and explicitly attributed it to H. N. Shapiro in his 1980 survey. The Erdős Problems index credits the pointwise counterexample to ChatGPT 5.2 Pro prompted by Liam Price, who posts as Leeham. Kevin Barreto linked the manuscript.",
+      "motivation": "How closely can generalized prime generators be packed when different power products stay at least one unit apart? The ordinary primes give a natural benchmark because unique factorization makes their products distinct integers.",
+      "statement": "Let $A(x)$ be the number of terms $a_i\\le x$ in the sequence and let $\\pi(x)$ count the ordinary primes at most $x$. Does the unit separation of the power products imply\n$$A(x)\\le \\pi(x)$$\nfor every real cutoff $x$?",
+      "title": "Shapiro’s pointwise counting bound for Beurling primes"
+    },
+    "zh": {
+      "contribution": "Lean 明确把截点量化为每个实数，并对任意两组不同的有限支撑指数列检验幂积的单位间距。",
+      "credit": "保罗·埃尔德什于 1977 年记下皇后学院讲座上的提问，于 1980 年明确归属 H. N. 沙皮罗。Erdős 问题目录将逐点反例归于 Liam Price 以 Leeham 名义提示的 ChatGPT 5.2 Pro，Kevin Barreto 在讨论中贴出手稿链接。",
+      "motivation": "不同指数列的幂积相距至少一个单位时，广义素数生成元可以排得多密？通常素数提供了比较基准，因为唯一分解保证它们对应的幂积是不同的整数。",
+      "statement": "记 $A(x)$ 为序列中不超过 $x$ 的项数，$\\pi(x)$ 为不超过 $x$ 的通常素数个数。若幂积满足给定的间距条件，是否对每个实数 $x$ 都有\n$$A(x)\\le \\pi(x) \\,?$$",
+      "title": "沙皮罗的贝林素数逐点计数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-053445-2A9F-ShapiroPointwiseBeurlingPrimeCountingBound",
+  "review_scope": {
+    "boundary_cases": "允许空支撑和恰好一的间距，两个计数都纳入等于截点的项。空积同首项的一次幂比较推出首项至少为二，小于二的截点两侧计数均为零。",
+    "correspondence": {
+      "conclusion": "任一满足全部假设的无限序列，在每个实数截点的生成元项数应至多为通常素数个数。正向证明需给出这一上界，否证可给出一个序列及违反上界的截点。",
+      "correspondence": "Lean 的自然数到实数函数、StrictMono 和 Finsupp.prod 逐项实现序列和幂积。左侧数有限下标集，右侧数不超过实数截点的自然数素数。",
+      "definitions": "取自然数编号的无限实数列。以有限支撑自然数指数列定义幂积，空积取一。分别数不超过同一实数截点的生成元项与通常素数。",
+      "hypotheses": "首项严格大于一，序列严格递增。对每一对不同的指数列，要求相应实数幂积的差的绝对值至少为一。",
+      "reviewer": "site-review-yTQbBbOUupN4OL0BzvOyv2-Nj-_iTHzVxtUOAL1ZTpQ",
+      "scope": "采用式（1）及式（13）的逐点读法。原印本对截点量词没有明文。后续等号问句、最终截点读法及 Beurling 式（12）的渐近猜想各有独立范围。",
+      "source_statement": "Erdős 1977 年印刷第 68 页式（1）单独询问生成元计数上界。1980 年印刷第 103 页式（13）复述该不等式并给出 H. N. Shapiro 的明确署名。"
+    },
+    "dependencies": "冻结声明仅导入 Mathlib。幂积用 Finsupp.prod，生成元计数用 Set.ncard，普通素数计数用 Nat.floor 与 Nat.primeCounting。左侧集合有限来自单位间距。",
+    "domains": "序列、指数列支撑和集合下标都用自然数索引。生成元、幂积及截点取实数，两侧计数值取自然数。",
+    "nonvacuity": "按递增顺序取通常素数，唯一分解保证不同指数列得到不同正整数，故满足间距条件，且两个计数在每个截点相等。",
+    "preparer": "site-publication-a263bd8be2471187f2c87747c0f0ee08b1f15200",
+    "reviewer": "site-review-yTQbBbOUupN4OL0BzvOyv2-Nj-_iTHzVxtUOAL1ZTpQ",
+    "source_sha256": "dae6db73c9f64080d743c96398b1c46e57fdbd5cb91642479f4b98cdc32a65f0",
+    "target_digest": "88956153fa96c8daaadb75f06442d325ef3858b4f3c61543d35bdaaaa39a65a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "H. N. Shapiro"
+    ],
+    "locator": "Erdős (1980), printed p. 103, equation (13), the pointwise inequality. See Erdős (1977), printed p. 68, equation (1) and the preceding exponent condition.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős reported the Queens College question in 1977, attributed it to H. N. Shapiro in the 1980 survey, and noted his own related finite extremal question from 1969 in footnote 1.",
+    "revision": "a263bd8be2471187f2c87747c0f0ee08b1f15200",
+    "sha256": "dae6db73c9f64080d743c96398b1c46e57fdbd5cb91642479f4b98cdc32a65f0"
+  },
+  "source_digest": "dae6db73c9f64080d743c96398b1c46e57fdbd5cb91642479f4b98cdc32a65f0",
+  "sources": {
+    "README.md": {
+      "sha256": "dae6db73c9f64080d743c96398b1c46e57fdbd5cb91642479f4b98cdc32a65f0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ a : ℕ → ℝ, 1 < a 0 → StrictMono a →\n  (∀ k l : Finsupp ℕ ℕ, k ≠ l →\n    1 ≤ |(k.prod fun i e => a i ^ e) - (l.prod fun i e => a i ^ e)|) →\n  ∀ x : ℝ, ({i : ℕ | a i ≤ x} : Set ℕ).ncard ≤ Nat.primeCounting (Nat.floor x)\n)\n",
+    "state": "preparing",
+    "target_digest": "88956153fa96c8daaadb75f06442d325ef3858b4f3c61543d35bdaaaa39a65a1"
+  },
+  "target_id": "proposition"
+}

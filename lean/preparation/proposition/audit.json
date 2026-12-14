@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "首项为一或两个下标对应同一项时，序列违反前提。自然数索引意味着序列没有末项。",
+      "clause": "generator-sequence",
+      "conclusion": "只在满足这些序列约束及其后幂积前提时，原命题才要求对该序列给出计数上界。",
+      "definitions": "Lean 的 ℕ → ℝ 表示从零编号的实数列，将 1977 年原问从一开始的编号整体平移即可。",
+      "dependencies": "使用自然数与实数的标准序关系和 Mathlib 的 StrictMono。首项和单调性条件直接写在目标中。",
+      "hypotheses": "显式前提 1 < a 0 与 StrictMono a 相结合，使每一项严格大于一且递增。",
+      "nonvacuity": "通常素数按大小排列并视为实数，得到从二开始的无限严格递增序列，并满足唯一分解。",
+      "quantifiers": "最外层对所有自然数索引的无限实数序列量化，严格单调约束对任意两个依序排列的下标成立。",
+      "scope_and_credit": "1977 年皇后学院段开头即设定此类序列，1980 年式（12）前引入的实数序列沿用到式（13）。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "全零指数列的支撑为空，因此其幂积为乘法单位元一。指数为零的生成元可在表达式中省略。",
+      "clause": "finite-power-products",
+      "conclusion": "目标中的两个 Finsupp.prod 分别实现题面的 P(k) 和 P(ℓ)，所得实数是间距条件的输入。",
+      "definitions": "Finsupp ℕ ℕ 的索引和取值都为自然数。Finsupp.prod 对支撑上的 a i 的自然数次幂相乘。",
+      "dependencies": "有限乘积取实数的乘法单位元。幂用自然数指数的幂运算，精确对应印本中的非负整数指数。",
+      "hypotheses": "只可用非负整数作为指数，零指数不会贡献乘积因子。任意有限多个非零指数都允许。",
+      "nonvacuity": "全零列、单个下标一次幂以及在同一有限支撑上取不同正指数都在 Finsupp 的取值范围内。",
+      "quantifiers": "每个指数列都独立选取有限支撑，支撑的元素和大小可任意变化，参与比较的两个支撑可以不同。",
+      "scope_and_credit": "1977 年印本第 68 页明写有限多个非负整数指数的选择。1980 年式（13）以相同幂积记号简写条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "间距为一符合弱不等式。用全零列和首项的一次幂比较可得首项减一至少为一。",
+      "clause": "separation-by-exponent",
+      "conclusion": "任意不同指数列的两个幂积相差至少一个单位。Lean 的 1 ≤ 绝对值与题面所写方向等价。",
+      "definitions": "间距是两个实数幂积作差的绝对值。若相异指数列的幂积相同，其间距为零，条件因而保证幂积映射单射。",
+      "dependencies": "使用实数绝对值和 Finsupp.prod。以通常素数构造可行例时需要唯一分解定理。",
+      "hypotheses": "前提 k ≠ l 比较的是指数列作为函数是否不同。即使两列算出同一个实数，仍须检验间距。",
+      "nonvacuity": "通常素数的唯一分解使两个不同指数列给出不同正整数，故对应实数的距离至少为一。",
+      "quantifiers": "在每个已固定的生成元序列上，全称量化两组有限支撑指数列，当且仅当两列不同时施加间距要求。",
+      "scope_and_credit": "1977 年印本明确以不同指数选择为条件。以此解释 1980 年的简写可排除诸如二的平方与四的乘积碰撞。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "截点低于首项时集合为空，等于第 i 项时该下标计入。增长界避免无限集合的 ncard 退化为零。",
+      "clause": "generator-count",
+      "conclusion": "由相邻差界归纳得到第 i 项至少为首项加 i，因而左侧是一个有限集合的基数并含等于截点的项。",
+      "definitions": "Set.ncard 数满足 a i ≤ x 的下标。严格单调使生成元互异，所以数下标与数生成元一致。",
+      "dependencies": "Set.ncard 的有限基数解释依赖单位间距和严格递增。增长界可从这两项已有前提推出。",
+      "hypotheses": "取相邻下标的一次幂指数列应用间距，并用递增性确定差的符号，可得每个相邻差至少为一。",
+      "nonvacuity": "通常素数作为生成元时，截点四对应首两项二和三，所得有限下标集合的计数为二。",
+      "quantifiers": "对每个实数截点，以所有满足该截点条件的自然数下标形成集合，再取其基数。",
+      "scope_and_credit": "1977 年式（1）与 1980 年式（13）的求和下标是生成元。式（12）另行定义幂积取值的计数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "负实数的自然数下取整截为零。截点小于二时计数为零，截点恰等于二时计入素数二。",
+      "clause": "ordinary-prime-count",
+      "conclusion": "对于非负截点，素数不超过实截点等价于不超过其下取整。对于负截点，原计数和 Lean 右侧都为零。",
+      "definitions": "Nat.primeCounting u 数所有小于或等于 u 的自然数素数，Nat.floor 把实数截点转化成自然数界。",
+      "dependencies": "Mathlib 的 Nat.floor 给出自然数界，固定对照版本的 Nat.primeCounting 定义为 primeCounting' (n + 1)。",
+      "hypotheses": "该计数与选取的实数序列无关。对非负截点可用整数性将实数不等式转为下取整后的不等式。",
+      "nonvacuity": "截点十处计入二、三、五、七，得到反例中与五个广义生成元对比的右侧计数四。",
+      "quantifiers": "对左侧使用的同一任意实数截点，计数自然数域中不超过该截点的所有通常素数。",
+      "scope_and_credit": "两个原问印本把 π 用作通常素数计数。两边都在同一截点进行含端点的比较。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许整数、非整数与负实数截点，且端点处的生成元或素数计入。小于二时的两个零计数自动满足上界。",
+      "clause": "all-real-cutoffs",
+      "conclusion": "wishpool_target_prop 表达原不等式的肯定方向。一个满足全部前提的无限序列在某点有左侧大于右侧，即可推出 ¬ wishpool_target_prop。",
+      "definitions": "比较同一截点处有限生成元项数与通常素数项数。两侧计数都是自然数，比较关系为小于或等于。",
+      "dependencies": "外部否证用有限前缀的区间证书、保留所有指数列间距的无限延拓和十以内的素数枚举。固定 Lean 中的 Filter.atTop 声明属于最终量词。",
+      "hypotheses": "否证用的序列必须同时满足首项、严格递增和全部不同指数列的间距条件。手稿用命题 1 与引理 11 保证这些前提。",
+      "nonvacuity": "通常素数给出等号实例。手稿把五个生成元延拓到无限序列，在截点十得到左侧至少五而右侧为四。",
+      "quantifiers": "先对无限生成元序列全称量化，再在全部序列前提成立时对实数截点全称量化。目标没有依序列选择的起始阈值。",
+      "scope_and_credit": "两份原印本未明写逐点或最终量词。本站冻结逐点读法，固定手稿定理 1 覆盖这一读法，1980 年附带的等号问句仍有独立范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "311e286498e85a804d86ae7e405830ac961114b1696e9b23a06b94b5465003c3",
+  "repository": "lean4human/L4H-20261214-053445-2A9F-ShapiroPointwiseBeurlingPrimeCountingBound",
+  "reviewer_operation": "site-review-yTQbBbOUupN4OL0BzvOyv2-Nj-_iTHzVxtUOAL1ZTpQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1977 年版印刷第 68 页式（1）前明确给出无限递增实数列、首项大于一和不同有限非负整数指数列的单位间距。1980 年印刷第 103 页式（13）保存同一不等式，并将提问归于 H. N. Shapiro。两处均未写明截点量词，本站选择逐点读法，由冻结的两语题面和 Lean 明示。固定手稿的命题 1 和引理 11 保证可从五个生成元延拓到满足原假设的无限序列，第 5 节定理 1 用截点十完整否证逐点式。1969 年的有限长度先例、1980 年的等号问句和 Beurling 的式（12），以及固定上游 Lean 的最终截点表述均有各自的命题范围。",
+  "source_digest": "dae6db73c9f64080d743c96398b1c46e57fdbd5cb91642479f4b98cdc32a65f0",
+  "target_id": "proposition"
+}
