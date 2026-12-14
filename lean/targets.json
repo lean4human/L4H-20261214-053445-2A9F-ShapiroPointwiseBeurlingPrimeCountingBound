@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "88956153fa96c8daaadb75f06442d325ef3858b4f3c61543d35bdaaaa39a65a1",
       "source": {
-        "revision": "cc4b3faf5715e1a094fec206d95d31322f55c0e1",
+        "revision": "a263bd8be2471187f2c87747c0f0ee08b1f15200",
         "path": "README.md",
-        "sha256": "0466717815ad6a320ff519bfbe8198c26e06cd854cd13ff9108c23bffdcfab9a",
+        "sha256": "dae6db73c9f64080d743c96398b1c46e57fdbd5cb91642479f4b98cdc32a65f0",
         "authors": [
           "H. N. Shapiro"
         ],
