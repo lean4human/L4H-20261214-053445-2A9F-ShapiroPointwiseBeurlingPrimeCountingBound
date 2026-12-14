@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-053445-2A9F-ShapiroPointwiseBeurlingPrimeCountingBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "88956153fa96c8daaadb75f06442d325ef3858b4f3c61543d35bdaaaa39a65a1",
+      "source": {
+        "revision": "cc4b3faf5715e1a094fec206d95d31322f55c0e1",
+        "path": "README.md",
+        "sha256": "0466717815ad6a320ff519bfbe8198c26e06cd854cd13ff9108c23bffdcfab9a",
+        "authors": [
+          "H. N. Shapiro"
+        ],
+        "locator": "Erdős (1980), printed p. 103, equation (13), the pointwise inequality. See Erdős (1977), printed p. 68, equation (1) and the preceding exponent condition.",
+        "prior_credit": "Paul Erdős reported the Queens College question in 1977, attributed it to H. N. Shapiro in the 1980 survey, and noted his own related finite extremal question from 1969 in footnote 1."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)$ be the number of terms $a_i\\le x$ in the sequence and let $\\pi(x)$ count the ordinary primes at most $x$. Does the unit separation of the power products imply\n$$A(x)\\le \\pi(x)$$\nfor every real cutoff $x$?",
+          "title": "Shapiro’s pointwise counting bound for Beurling primes",
+          "value": "The formal statement asks whether the separation of all power products from distinct exponent lists bounds the number of generators at each cutoff by the ordinary prime count."
+        },
+        "zh": {
+          "statement": "记 $A(x)$ 为序列中不超过 $x$ 的项数，$\\pi(x)$ 为不超过 $x$ 的通常素数个数。若幂积满足给定的间距条件，是否对每个实数 $x$ 都有\n$$A(x)\\le \\pi(x) \\,?$$",
+          "title": "沙皮罗的贝林素数逐点计数上界",
+          "value": "逐点计数命题明确了每个截点都要满足的上界，以及间距条件所比较的两组不同指数列。"
+        }
+      }
+    }
+  }
 }
